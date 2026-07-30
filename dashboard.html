@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jacobo · Study & Research Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0D1B2A;
+  --navy-mid: #152535;
+  --navy-light: #1E3347;
+  --navy-border: #243D52;
+  --teal: #2ABFA3;
+  --teal-dim: rgba(42,191,163,0.13);
+  --teal-dim2: rgba(42,191,163,0.07);
+  --slate: #4A6070;
+  --slate-light: #6A8090;
+  --off-white: #F0EDE6;
+  --off-white-dim: rgba(240,237,230,0.65);
+  --off-white-faint: rgba(240,237,230,0.18);
+  --brazil: #2ABFA3;
+  --dejong: #8B7FE8;
+  --oet: #E8A93A;
+  --code: #5BA4F5;
+  --research: #E07D6A;
+  --green: #4CAF82;
+  --red: #E05A5A;
+  --amber: #E8A93A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--off-white);font-family:'Inter',sans-serif;font-size:13px;min-height:100vh}
+.serif{font-family:'DM Serif Display',serif}
+a{color:inherit;text-decoration:none}
+
+/* ── SHELL ── */
+.shell{display:grid;grid-template-columns:210px 1fr;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{background:var(--navy-mid);border-right:1px solid var(--navy-border);padding:24px 0;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.sidebar-brand{padding:0 18px 20px;border-bottom:1px solid var(--navy-border);margin-bottom:16px}
+.sidebar-brand .serif{font-size:17px;color:var(--off-white);line-height:1.2}
+.sidebar-brand .sub{font-size:10px;color:var(--slate-light);margin-top:3px;letter-spacing:.05em;text-transform:uppercase}
+.nav-section{padding:0 10px;margin-bottom:6px}
+.nav-label{font-size:10px;color:var(--slate);letter-spacing:.08em;text-transform:uppercase;padding:0 8px;margin-bottom:3px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:6px;color:var(--off-white-dim);cursor:pointer;transition:background .15s,color .15s;font-size:12.5px;border:none;background:none;width:100%;text-align:left}
+.nav-item:hover{background:var(--navy-light);color:var(--off-white)}
+.nav-item.active{background:var(--teal-dim);color:var(--teal)}
+.nav-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sidebar-footer{padding:16px 18px 0;margin-top:auto;border-top:1px solid var(--navy-border);font-size:11px;color:var(--slate)}
+.sidebar-footer span{display:block;margin-bottom:3px}
+
+/* ── TIMELINE ── */
+.timeline-section{padding:0 18px;margin-top:16px}
+.tl-label{font-size:10px;color:var(--slate);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.tl-track{position:relative;padding-left:16px}
+.tl-line{position:absolute;left:5px;top:0;bottom:0;width:1px;background:var(--navy-border)}
+.tl-week{position:relative;padding:3px 0 3px 12px;font-size:11px;color:var(--slate-light);cursor:default}
+.tl-week.done{color:var(--slate)}
+.tl-week.current{color:var(--teal);font-weight:500}
+.tl-dot{position:absolute;left:-11px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--navy-border);border:1px solid var(--navy-border)}
+.tl-week.done .tl-dot{background:var(--teal);border-color:var(--teal)}
+.tl-week.current .tl-dot{background:var(--teal);border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-dim)}
+.tl-week.current .tl-dot::after{content:'';position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:var(--navy);transform:translate(-50%,-50%)}
+
+/* ── MAIN ── */
+.main{padding:28px 32px;overflow-y:auto}
+
+/* ── PAGE HEADER ── */
+.page-header{margin-bottom:24px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px}
+.page-title .serif{font-size:24px;color:var(--off-white)}
+.page-title .sub{font-size:11px;color:var(--slate-light);margin-top:4px}
+.header-actions{display:flex;gap:8px;align-items:center}
+.today-badge{background:var(--teal-dim);border:1px solid var(--teal);color:var(--teal);font-size:11px;padding:5px 12px;border-radius:99px;letter-spacing:.02em}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.stat-card{background:var(--navy-mid);border:1px solid var(--navy-border);border-radius:10px;padding:14px 16px}
+.stat-card .val{font-size:26px;font-weight:600;color:var(--off-white);line-height:1}
+.stat-card .lbl{font-size:11px;color:var(--slate-light);margin-top:3px}
+.stat-card .delta{font-size:11px;margin-top:7px}
+.delta-up{color:var(--green)}
+.delta-warn{color:var(--amber)}
+.delta-zero{color:var(--slate-light)}
+
+/* ── PANELS ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.full{grid-column:1/-1}
+.panel{background:var(--navy-mid);border:1px solid var(--navy-border);border-radius:10px;overflow:hidden}
+.panel-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 11px;border-bottom:1px solid var(--navy-border)}
+.panel-title{font-size:11px;font-weight:500;color:var(--off-white);letter-spacing:.04em;text-transform:uppercase}
+.panel-body{padding:14px 16px}
+.paction{font-size:11px;color:var(--teal);cursor:pointer;background:none;border:none;padding:4px 8px;border-radius:4px;font-family:'Inter',sans-serif;transition:background .15s}
+.paction:hover{background:var(--teal-dim)}
+
+/* ── BOOK PROGRESS ── */
+.book-row{margin-bottom:13px}
+.book-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.book-name{font-size:12px;font-weight:500}
+.book-pages{font-size:11px;color:var(--slate-light)}
+.progress-track{height:5px;background:var(--navy-light);border-radius:99px;overflow:hidden;cursor:pointer}
+.progress-fill{height:100%;border-radius:99px;transition:width .4s ease}
+
+/* ── SESSIONS ── */
+.session-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--navy-light)}
+.session-item:last-child{border-bottom:none}
+.session-check{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--navy-border);background:transparent;flex-shrink:0;cursor:pointer;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .15s;user-select:none}
+.session-check.checked{background:var(--teal);border-color:var(--teal)}
+.session-check.checked::after{content:'✓';font-size:10px;color:var(--navy);font-weight:700}
+.session-info{flex:1}
+.session-day{font-size:10px;color:var(--slate-light);text-transform:uppercase;letter-spacing:.04em}
+.session-topic{font-size:12.5px;color:var(--off-white);margin-top:1px;line-height:1.4}
+.session-pills{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.pill{font-size:10px;padding:2px 7px;border-radius:99px;font-weight:500;letter-spacing:.02em}
+.pill-brazil{background:rgba(42,191,163,.14);color:var(--brazil)}
+.pill-dejong{background:rgba(139,127,232,.14);color:var(--dejong)}
+.pill-oet{background:rgba(232,169,58,.14);color:var(--oet)}
+.pill-code{background:rgba(91,164,245,.14);color:var(--code)}
+.pill-guide{background:rgba(232,169,58,.12);color:var(--amber)}
+.pill-synth{background:rgba(74,96,112,.2);color:var(--slate-light)}
+
+/* ── HEATMAP ── */
+.heatmap-wrap{overflow-x:auto;padding-bottom:4px}
+.heatmap{display:grid;gap:5px}
+.hm-week-label{font-size:9px;color:var(--slate);text-align:center;margin-bottom:3px}
+.hm-cell{width:100%;aspect-ratio:1;border-radius:3px;background:var(--navy-light);cursor:pointer;transition:transform .1s;position:relative}
+.hm-cell:hover{transform:scale(1.25);z-index:2}
+.hm-cell.i1{background:rgba(42,191,163,.2)}
+.hm-cell.i2{background:rgba(42,191,163,.45)}
+.hm-cell.i3{background:rgba(42,191,163,.7)}
+.hm-cell.i4{background:var(--teal)}
+.hm-legend{display:flex;gap:10px;margin-top:8px;align-items:center}
+.hm-legend span{font-size:10px;color:var(--slate)}
+.hm-swatches{display:flex;gap:3px}
+.hm-swatch{width:11px;height:11px;border-radius:2px}
+
+/* ── OET SPECIFIC ── */
+.oet-skill-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--navy-light)}
+.oet-skill-row:last-child{border-bottom:none}
+.oet-skill-name{width:90px;font-size:12px;color:var(--off-white)}
+.oet-bar{flex:1;height:6px;background:var(--navy-light);border-radius:99px;overflow:hidden}
+.oet-fill{height:100%;border-radius:99px;background:var(--oet);transition:width .4s}
+.oet-score{font-size:12px;color:var(--off-white-dim);width:32px;text-align:right}
+.oet-target{font-size:10px;color:var(--slate-light);width:48px;text-align:right}
+.countdown{background:rgba(232,169,58,.1);border:1px solid rgba(232,169,58,.25);border-radius:8px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.countdown-val{font-size:28px;font-weight:600;color:var(--oet);line-height:1}
+.countdown-lbl{font-size:11px;color:var(--off-white-dim)}
+
+/* ── CODE SPECIFIC ── */
+.code-topic{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--navy-light)}
+.code-topic:last-child{border-bottom:none}
+.code-topic-name{flex:1;font-size:12.5px;color:var(--off-white);line-height:1.4}
+.code-topic-meta{font-size:11px;color:var(--slate-light);margin-top:2px}
+.code-status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.cs-done{background:var(--green)}
+.cs-active{background:var(--code)}
+.cs-todo{background:var(--navy-border)}
+
+/* ── RESEARCH ── */
+.research-item{padding:11px 0;border-bottom:1px solid var(--navy-light)}
+.research-item:last-child{border-bottom:none}
+.research-header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+.research-title{font-size:13px;color:var(--off-white);line-height:1.4;flex:1}
+.research-meta{font-size:11px;color:var(--slate-light);margin-bottom:6px}
+.research-progress{height:4px;background:var(--navy-light);border-radius:99px;overflow:hidden;margin-bottom:6px}
+.research-fill{height:100%;border-radius:99px;background:var(--research);transition:width .4s}
+.research-milestones{display:flex;flex-wrap:wrap;gap:5px}
+.milestone-tag{font-size:10px;padding:2px 8px;border-radius:99px;background:rgba(224,125,106,.12);color:var(--research)}
+.milestone-tag.done{background:rgba(76,175,130,.12);color:var(--green);text-decoration:none}
+.milestone-tag.done::before{content:'✓ '}
+.status-badge{font-size:10px;padding:3px 9px;border-radius:99px;font-weight:500;white-space:nowrap;flex-shrink:0}
+.sb-review{background:rgba(76,175,130,.14);color:var(--green)}
+.sb-draft{background:rgba(74,96,112,.2);color:var(--slate-light)}
+.sb-submit{background:rgba(42,191,163,.14);color:var(--teal)}
+.sb-proto{background:rgba(139,127,232,.14);color:var(--dejong)}
+.sb-deadline{background:rgba(224,90,90,.14);color:var(--red)}
+.sb-active{background:rgba(91,164,245,.14);color:var(--code)}
+
+/* ── LOG ── */
+.log-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--navy-light)}
+.log-item:last-child{border-bottom:none}
+.log-date{font-size:11px;color:var(--slate);white-space:nowrap;min-width:50px;margin-top:1px}
+.log-text{font-size:12.5px;color:var(--off-white-dim);line-height:1.5;flex:1}
+.log-cat{font-size:10px;padding:1px 7px;border-radius:99px;margin-left:6px;flex-shrink:0;align-self:flex-start;margin-top:2px}
+.lc-neuro{background:rgba(42,191,163,.14);color:var(--brazil)}
+.lc-oet{background:rgba(232,169,58,.14);color:var(--oet)}
+.lc-code{background:rgba(91,164,245,.14);color:var(--code)}
+.lc-research{background:rgba(224,125,106,.14);color:var(--research)}
+
+/* ── ADD / INPUT ── */
+.add-row{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--navy-border)}
+.add-input{flex:1;background:var(--navy-light);border:1px solid var(--navy-border);color:var(--off-white);font-family:'Inter',sans-serif;font-size:12.5px;padding:7px 12px;border-radius:6px;outline:none}
+.add-input::placeholder{color:var(--slate)}
+.add-input:focus{border-color:var(--teal)}
+.add-select{background:var(--navy-light);border:1px solid var(--navy-border);color:var(--off-white);font-family:'Inter',sans-serif;font-size:12px;padding:7px 10px;border-radius:6px;outline:none}
+.add-select:focus{border-color:var(--teal)}
+.add-btn{background:var(--teal);color:var(--navy);border:none;padding:7px 14px;border-radius:6px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:opacity .15s;white-space:nowrap}
+.add-btn:hover{opacity:.85}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--navy-mid);border:1px solid var(--navy-border);border-radius:12px;padding:22px;width:420px;max-width:92vw;max-height:90vh;overflow-y:auto}
+.modal-title{font-size:15px;font-weight:500;margin-bottom:16px;color:var(--off-white)}
+.mf{margin-bottom:13px}
+.ml{font-size:10px;color:var(--slate-light);letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.mi,.ms,.mt{width:100%;background:var(--navy-light);border:1px solid var(--navy-border);color:var(--off-white);font-family:'Inter',sans-serif;font-size:13px;padding:8px 12px;border-radius:6px;outline:none}
+.mt{min-height:72px;resize:vertical}
+.mi:focus,.ms:focus,.mt:focus{border-color:var(--teal)}
+.ms option{background:var(--navy-mid)}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.btn-cancel{background:transparent;border:1px solid var(--navy-border);color:var(--slate-light);padding:7px 14px;border-radius:6px;font-family:'Inter',sans-serif;font-size:12px;cursor:pointer}
+.btn-save{background:var(--teal);border:none;color:var(--navy);padding:7px 16px;border-radius:6px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;cursor:pointer}
+.btn-danger{background:rgba(224,90,90,.15);border:1px solid rgba(224,90,90,.3);color:var(--red);padding:7px 14px;border-radius:6px;font-family:'Inter',sans-serif;font-size:12px;cursor:pointer}
+
+/* ── WARN STRIP ── */
+.warn-strip{background:rgba(224,90,90,.07);border:1px solid rgba(224,90,90,.18);border-radius:8px;padding:9px 14px;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.ws-icon{font-size:13px;color:var(--red);flex-shrink:0}
+.ws-text{font-size:12px;color:var(--off-white-dim);line-height:1.5}
+.ws-text strong{color:var(--off-white)}
+
+/* ── DIVIDER ── */
+.divider{border:none;border-top:1px solid var(--navy-border);margin:16px 0}
+
+/* ── RESPONSIVE ── */
+@media(max-width:720px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .main{padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="serif">Jacobo R.T.</div>
+    <div class="sub">ERAS 2027 · Neurology</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Trackers</div>
+    <button class="nav-item active" onclick="switchTab('neuro')">
+      <div class="nav-dot" style="background:var(--teal)"></div> Neurology
+    </button>
+    <button class="nav-item" onclick="switchTab('oet')">
+      <div class="nav-dot" style="background:var(--oet)"></div> OET
+    </button>
+    <button class="nav-item" onclick="switchTab('code')">
+      <div class="nav-dot" style="background:var(--code)"></div> Coding
+    </button>
+    <button class="nav-item" onclick="switchTab('research')">
+      <div class="nav-dot" style="background:var(--research)"></div> Research
+    </button>
+    <button class="nav-item" onclick="switchTab('log')">
+      <div class="nav-dot" style="background:var(--slate-light)"></div> Activity log
+    </button>
+  </div>
+
+  <div class="timeline-section" id="neuro-timeline">
+    <div class="tl-label">13-week plan</div>
+    <div class="tl-track">
+      <div class="tl-line"></div>
+      <div id="tl-weeks"></div>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <span id="sidebar-date"></span>
+    <span id="sidebar-streak"></span>
+  </div>
+</aside>
+
+<!-- ══ MAIN ══ -->
+<main class="main">
+
+  <!-- ───── NEUROLOGY TAB ───── -->
+  <div id="tab-neuro">
+    <div class="page-header">
+      <div class="page-title">
+        <div class="serif">Neurology</div>
+        <div class="sub" id="neuro-phase-sub">Brazil + DeJong · Reset to Week 1</div>
+      </div>
+      <div class="header-actions">
+        <div class="today-badge" id="today-badge"></div>
+        <button class="paction" style="border:1px solid var(--navy-border);border-radius:6px;padding:6px 12px" onclick="openModal('logSession')">+ Log session</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="val" id="brazil-pct" style="color:var(--brazil)">0%</div>
+        <div class="lbl">Brazil complete</div>
+        <div class="delta delta-zero" id="brazil-delta">— Starting fresh</div>
+      </div>
+      <div class="stat-card">
+        <div class="val" id="dejong-pct" style="color:var(--dejong)">0%</div>
+        <div class="lbl">DeJong complete</div>
+        <div class="delta delta-zero" id="dejong-delta">— Starting fresh</div>
+      </div>
+      <div class="stat-card">
+        <div class="val" id="sessions-count">0</div>
+        <div class="lbl">Sessions logged</div>
+        <div class="delta delta-zero" id="sessions-delta">— Let's go</div>
+      </div>
+      <div class="stat-card">
+        <div class="val" id="anki-count">0</div>
+        <div class="lbl">Anki cards</div>
+        <div class="delta delta-zero">— Build the deck</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+
+      <!-- Book progress -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Book progress</div>
+          <button class="paction" onclick="openModal('updatePages')">Update pages</button>
+        </div>
+        <div class="panel-body">
+          <div class="book-row">
+            <div class="book-meta">
+              <div class="book-name" style="color:var(--brazil)">Brazil — Neuroanatomy</div>
+              <div class="book-pages" id="brazil-pages-label">0 / 720 pp</div>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="brazil-bar" style="width:0%;background:var(--brazil)"></div></div>
+          </div>
+          <div class="book-row">
+            <div class="book-meta">
+              <div class="book-name" style="color:var(--dejong)">DeJong — Semiology</div>
+              <div class="book-pages" id="dejong-pages-label">0 / 800 pp</div>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="dejong-bar" style="width:0%;background:var(--dejong)"></div></div>
+          </div>
+          <div class="book-row">
+            <div class="book-meta">
+              <div class="book-name" style="color:var(--slate-light)">Merritt — Reference</div>
+              <div class="book-pages">Pulled as needed</div>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="merritt-bar" style="width:0%;background:var(--slate-light)"></div></div>
+          </div>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--navy-border)">
+            <div style="font-size:11px;color:var(--slate-light);margin-bottom:8px">Anki cards</div>
+            <div style="display:flex;gap:10px;align-items:center">
+              <div style="flex:1;height:5px;background:var(--navy-light);border-radius:99px;overflow:hidden">
+                <div id="anki-bar" style="height:100%;border-radius:99px;background:var(--teal);width:0%;transition:width .4s"></div>
+              </div>
+              <div id="anki-bar-label" style="font-size:11px;color:var(--off-white-dim)">0 / 500 target</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- This week sessions -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">This week</div>
+          <button class="paction" onclick="openModal('editWeek')">Edit week</button>
+        </div>
+        <div class="panel-body" id="this-week-sessions">
+          <div style="color:var(--slate-light);font-size:12.5px;padding:8px 0">
+            No sessions added yet. Click "Edit week" to set up this week's plan, or log sessions as you go.
+          </div>
+        </div>
+      </div>
+
+      <!-- Heatmap -->
+      <div class="panel full">
+        <div class="panel-header">
+          <div class="panel-title">Session heatmap · 13-week plan</div>
+          <span style="font-size:11px;color:var(--slate-light)">Mon–Fri</span>
+        </div>
+        <div class="panel-body">
+          <div class="heatmap-wrap"><div id="heatmap"></div></div>
+          <div class="hm-legend">
+            <span>None</span>
+            <div class="hm-swatches">
+              <div class="hm-swatch" style="background:var(--navy-light)"></div>
+              <div class="hm-swatch" style="background:rgba(42,191,163,.2)"></div>
+              <div class="hm-swatch" style="background:rgba(42,191,163,.45)"></div>
+              <div class="hm-swatch" style="background:rgba(42,191,163,.7)"></div>
+              <div class="hm-swatch" style="background:var(--teal)"></div>
+            </div>
+            <span>Full session</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ───── OET TAB ───── -->
+  <div id="tab-oet" style="display:none">
+    <div class="page-header">
+      <div class="page-title">
+        <div class="serif">OET Preparation</div>
+        <div class="sub">Occupational English Test · <span id="oet-exam-date-label">Exam in 3 weeks</span></div>
+      </div>
+      <button class="paction" style="border:1px solid var(--navy-border);border-radius:6px;padding:6px 12px" onclick="openModal('oetUpdate')">Update scores</button>
+    </div>
+
+    <div class="countdown" id="oet-countdown">
+      <div>
+        <div class="countdown-val" id="oet-days-left">21</div>
+        <div class="countdown-lbl">days until exam</div>
+      </div>
+      <div style="width:1px;height:36px;background:var(--navy-border);margin:0 4px"></div>
+      <div style="font-size:12px;color:var(--off-white-dim);line-height:1.6">
+        Target: <strong style="color:var(--off-white)">B (350+)</strong> in all four components.<br>
+        Every session counts now — prioritize weak areas.
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="val" id="oet-reading-score" style="color:var(--oet)">—</div>
+        <div class="lbl">Reading (target 350)</div>
+      </div>
+      <div class="stat-card">
+        <div class="val" id="oet-listening-score" style="color:var(--oet)">—</div>
+        <div class="lbl">Listening (target 350)</div>
+      </div>
+      <div class="stat-card">
+        <div class="val" id="oet-writing-score" style="color:var(--oet)">—</div>
+        <div class="lbl">Writing (target 350)</div>
+      </div>
+      <div class="stat-card">
+        <div class="val" id="oet-speaking-score" style="color:var(--oet)">—</div>
+        <div class="lbl">Speaking (target 350)</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Component self-assessment</div></div>
+        <div class="panel-body">
+          <div class="oet-skill-row">
+            <div class="oet-skill-name">Reading</div>
+            <div class="oet-bar"><div class="oet-fill" id="oet-r-bar" style="width:0%"></div></div>
+            <div class="oet-score" id="oet-r-val">—</div>
+            <div class="oet-target">/ 500</div>
+          </div>
+          <div class="oet-skill-row">
+            <div class="oet-skill-name">Listening</div>
+            <div class="oet-bar"><div class="oet-fill" id="oet-l-bar" style="width:0%"></div></div>
+            <div class="oet-score" id="oet-l-val">—</div>
+            <div class="oet-target">/ 500</div>
+          </div>
+          <div class="oet-skill-row">
+            <div class="oet-skill-name">Writing</div>
+            <div class="oet-bar"><div class="oet-fill" id="oet-w-bar" style="width:0%"></div></div>
+            <div class="oet-score" id="oet-w-val">—</div>
+            <div class="oet-target">/ 500</div>
+          </div>
+          <div class="oet-skill-row">
+            <div class="oet-skill-name">Speaking</div>
+            <div class="oet-bar"><div class="oet-fill" id="oet-s-bar" style="width:0%"></div></div>
+            <div class="oet-score" id="oet-s-val">—</div>
+            <div class="oet-target">/ 500</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">3-week sprint plan</div>
+        </div>
+        <div class="panel-body">
+          <div class="session-item">
+            <div class="session-check" id="oet-w1" onclick="toggleOetCheck(this,'oet-w1')"></div>
+            <div class="session-info">
+              <div class="session-day">Week 1</div>
+              <div class="session-topic">Reading comprehension × 3 · Writing referral letters × 2</div>
+            </div>
+          </div>
+          <div class="session-item">
+            <div class="session-check" id="oet-w2" onclick="toggleOetCheck(this,'oet-w2')"></div>
+            <div class="session-info">
+              <div class="session-day">Week 2</div>
+              <div class="session-topic">Listening practice × 3 · Speaking role-plays × 2 · Full mock test</div>
+            </div>
+          </div>
+          <div class="session-item">
+            <div class="session-check" id="oet-w3" onclick="toggleOetCheck(this,'oet-w3')"></div>
+            <div class="session-info">
+              <div class="session-day">Week 3</div>
+              <div class="session-topic">Full mock test × 2 · Weak area intensive · Rest day before exam</div>
+            </div>
+          </div>
+          <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--navy-border);font-size:12px;color:var(--slate-light);line-height:1.6">
+            Writing tip: referral letters are the highest-yield component. 45 min × 3 sessions this week beats one long cramming block.
+          </div>
+        </div>
+      </div>
+
+      <!-- OET log -->
+      <div class="panel full">
+        <div class="panel-header"><div class="panel-title">OET practice log</div></div>
+        <div class="panel-body">
+          <div id="oet-log-list" style="min-height:40px">
+            <div style="color:var(--slate-light);font-size:12.5px;padding:4px 0">No entries yet.</div>
+          </div>
+          <div class="add-row">
+            <input class="add-input" id="oet-log-input" placeholder="e.g. Writing — referral letter practice, 45 min, felt confident on format…" onkeydown="if(event.key==='Enter')addOetLog()">
+            <button class="add-btn" onclick="addOetLog()">Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── CODING TAB ───── -->
+  <div id="tab-code" style="display:none">
+    <div class="page-header">
+      <div class="page-title">
+        <div class="serif">Coding</div>
+        <div class="sub">Programming fundamentals</div>
+      </div>
+      <button class="paction" style="border:1px solid var(--navy-border);border-radius:6px;padding:6px 12px" onclick="openModal('addCodeTopic')">+ Add topic</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="val" id="code-done-count" style="color:var(--green)">0</div>
+        <div class="lbl">Topics completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="val" id="code-active-count" style="color:var(--code)">0</div>
+        <div class="lbl">In progress</div>
+      </div>
+      <div class="stat-card">
+        <div class="val" id="code-todo-count" style="color:var(--slate-light)">0</div>
+        <div class="lbl">To do</div>
+      </div>
+      <div class="stat-card">
+        <div class="val" id="code-sessions-count">0</div>
+        <div class="lbl">Sessions logged</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Curriculum</div></div>
+        <div class="panel-body" id="code-topics-list">
+          <div style="color:var(--slate-light);font-size:12.5px;padding:4px 0">No topics yet. Add your first topic to get started.</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Practice log</div></div>
+        <div class="panel-body">
+          <div id="code-log-list" style="min-height:60px">
+            <div style="color:var(--slate-light);font-size:12.5px;padding:4px 0">No entries yet.</div>
+          </div>
+          <div class="add-row">
+            <input class="add-input" id="code-log-input" placeholder="e.g. Python — variables and data types, 40 min…" onkeydown="if(event.key==='Enter')addCodeLog()">
+            <button class="add-btn" onclick="addCodeLog()">Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── RESEARCH TAB ───── -->
+  <div id="tab-research" style="display:none">
+    <div class="page-header">
+      <div class="page-title">
+        <div class="serif">Research Projects</div>
+        <div class="sub">Active manuscripts, protocols, and collaborations</div>
+      </div>
+      <button class="paction" style="border:1px solid var(--navy-border);border-radius:6px;padding:6px 12px" onclick="openModal('addProject')">+ Add project</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="val" id="res-review-count" style="color:var(--green)">0</div>
+        <div class="lbl">In review / submitted</div>
+      </div>
+      <div class="stat-card">
+        <div class="val" id="res-active-count" style="color:var(--research)">0</div>
+        <div class="lbl">Active / drafting</div>
+      </div>
+      <div class="stat-card">
+        <div class="val" id="res-proto-count" style="color:var(--dejong)">0</div>
+        <div class="lbl">Protocols</div>
+      </div>
+      <div class="stat-card">
+        <div class="val" id="res-deadline-count" style="color:var(--red)">0</div>
+        <div class="lbl">Deadlines this month</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Project pipeline</div></div>
+      <div class="panel-body" id="research-list">
+        <div style="color:var(--slate-light);font-size:12.5px;padding:4px 0">No projects yet. Add your first project to track it here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── LOG TAB ───── -->
+  <div id="tab-log" style="display:none">
+    <div class="page-header">
+      <div class="page-title">
+        <div class="serif">Activity Log</div>
+        <div class="sub">All sessions across all trackers</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">All entries</div></div>
+      <div class="panel-body">
+        <div id="global-log-list" style="min-height:80px">
+          <div style="color:var(--slate-light);font-size:12.5px;padding:4px 0">Nothing logged yet. Start tracking across any tab.</div>
+        </div>
+        <div class="add-row">
+          <select class="add-select" id="global-log-cat">
+            <option value="neuro">Neurology</option>
+            <option value="oet">OET</option>
+            <option value="code">Coding</option>
+            <option value="research">Research</option>
+          </select>
+          <input class="add-input" id="global-log-input" placeholder="Log any study or research activity…" onkeydown="if(event.key==='Enter')addGlobalLog()">
+          <button class="add-btn" onclick="addGlobalLog()">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal-body"></div>
+</div>
+
+<script>
+// ════════════════════════════
+//  STATE  (persisted via localStorage)
+// ════════════════════════════
+const STORE = 'jrt-dashboard-v3';
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || defaultState(); }
+  catch(e) { return defaultState(); }
+}
+function save(s) { localStorage.setItem(STORE, JSON.stringify(s)); }
+function defaultState() {
+  return {
+    neuro: { brazilPages: 0, dejongPages: 0, merrittPages: 0, ankiCards: 0, sessions: [], weekSessions: [], heatmap: {} },
+    oet: { scores: { r:0,l:0,w:0,s:0 }, checks: {}, log: [] },
+    code: { topics: [], log: [] },
+    research: { projects: [] },
+    log: [],
+    startDate: '2026-07-01',
+    oetExamDate: ''
+  };
+}
+
+let S = load();
+
+// ════════════════════════════
+//  INIT
+// ════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  updateDateBadge();
+  buildTimeline();
+  renderNeuro();
+  renderOet();
+  renderCode();
+  renderResearch();
+  renderLog();
+  setInterval(updateDateBadge, 60000);
+});
+
+function today() {
+  return new Date().toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+}
+function todayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function updateDateBadge() {
+  document.getElementById('today-badge').textContent = today();
+  document.getElementById('sidebar-date').textContent = today();
+  updateOetCountdown();
+}
+
+// ════════════════════════════
+//  TIMELINE
+// ════════════════════════════
+const PHASES = [
+  {w:1,date:'Jul 1',label:'Spinal cord, PNS'},
+  {w:2,date:'Jul 8',label:'Sensory tracts'},
+  {w:3,date:'Jul 15',label:'PNS, plexuses'},
+  {w:4,date:'Jul 21',label:'Medulla, CN IX–XII'},
+  {w:5,date:'Jul 28',label:'Pons, CN V–VIII'},
+  {w:6,date:'Aug 4',label:'Midbrain, CN III–IV'},
+  {w:7,date:'Aug 11',label:'Cerebellum, gait'},
+  {w:8,date:'Aug 18',label:'Thalamus, dienc.'},
+  {w:9,date:'Aug 25',label:'Basal ganglia'},
+  {w:10,date:'Sep 1',label:'Cortex, language'},
+  {w:11,date:'Sep 8',label:'Limbic, autonomic'},
+  {w:12,date:'Sep 15',label:'Cerebrovascular'},
+  {w:13,date:'Sep 22',label:'Meninges, CSF'},
+];
+function currentWeek() {
+  const start = new Date(S.startDate);
+  const now = new Date();
+  const diff = Math.floor((now - start) / (7*24*3600*1000));
+  return Math.min(Math.max(diff + 1, 1), 13);
+}
+function buildTimeline() {
+  const cw = currentWeek();
+  const container = document.getElementById('tl-weeks');
+  container.innerHTML = PHASES.map(p => {
+    const cls = p.w < cw ? 'done' : p.w === cw ? 'current' : '';
+    return `<div class="tl-week ${cls}"><div class="tl-dot"></div>Wk ${p.w} · ${p.date}</div>`;
+  }).join('');
+  const cPhase = PHASES[cw-1];
+  document.getElementById('neuro-phase-sub').textContent = `Phase — Week ${cw} of 13 · ${cPhase ? cPhase.label : ''}`;
+}
+
+// ════════════════════════════
+//  NEUROLOGY
+// ════════════════════════════
+function renderNeuro() {
+  const n = S.neuro;
+  const bp = Math.round(n.brazilPages / 720 * 100);
+  const dp = Math.round(n.dejongPages / 800 * 100);
+  const ap = Math.round(n.ankiCards / 500 * 100);
+
+  document.getElementById('brazil-pct').textContent = bp + '%';
+  document.getElementById('dejong-pct').textContent = dp + '%';
+  document.getElementById('sessions-count').textContent = n.sessions.length;
+  document.getElementById('anki-count').textContent = n.ankiCards;
+  document.getElementById('brazil-pages-label').textContent = `${n.brazilPages} / 720 pp`;
+  document.getElementById('dejong-pages-label').textContent = `${n.dejongPages} / 800 pp`;
+  document.getElementById('brazil-bar').style.width = bp + '%';
+  document.getElementById('dejong-bar').style.width = dp + '%';
+  document.getElementById('merritt-bar').style.width = Math.round(n.merrittPages / 700 * 100) + '%';
+  document.getElementById('anki-bar').style.width = Math.min(ap, 100) + '%';
+  document.getElementById('anki-bar-label').textContent = `${n.ankiCards} / 500 target`;
+
+  // pace deltas
+  const cw = currentWeek();
+  const expectedBrazil = Math.round(cw / 13 * 720);
+  const expectedDejong = Math.round(cw / 13 * 800);
+  const bDiff = n.brazilPages - expectedBrazil;
+  const dDiff = n.dejongPages - expectedDejong;
+  document.getElementById('brazil-delta').textContent = bDiff >= 0 ? `▲ ${bDiff} pages ahead` : `▼ ${Math.abs(bDiff)} pages behind`;
+  document.getElementById('brazil-delta').className = 'delta ' + (bDiff >= 0 ? 'delta-up' : 'delta-warn');
+  document.getElementById('dejong-delta').textContent = dDiff >= 0 ? `▲ ${dDiff} pages ahead` : `▼ ${Math.abs(dDiff)} pages behind`;
+  document.getElementById('dejong-delta').className = 'delta ' + (dDiff >= 0 ? 'delta-up' : 'delta-warn');
+  document.getElementById('sessions-delta').textContent = n.sessions.length > 0 ? `${n.sessions.length} total` : '— Let\'s go';
+
+  renderWeekSessions();
+  buildHeatmap();
+}
+
+function renderWeekSessions() {
+  const ws = S.neuro.weekSessions;
+  const container = document.getElementById('this-week-sessions');
+  if (!ws || ws.length === 0) {
+    container.innerHTML = '<div style="color:var(--slate-light);font-size:12.5px;padding:8px 0">No sessions added. Click "Edit week" to set up this week\'s plan.</div>';
+    return;
+  }
+  container.innerHTML = ws.map((sess, i) => `
+    <div class="session-item">
+      <div class="session-check ${sess.done ? 'checked' : ''}" onclick="toggleWeekSession(${i})"></div>
+      <div class="session-info">
+        <div class="session-day">${sess.day}</div>
+        <div class="session-topic">${sess.topic}</div>
+        <div class="session-pills">
+          ${sess.book ? `<span class="pill pill-${sess.book.toLowerCase()}">${sess.book}</span>` : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+function toggleWeekSession(i) {
+  S.neuro.weekSessions[i].done = !S.neuro.weekSessions[i].done;
+  // Update heatmap
+  const key = todayKey();
+  const doneSessions = S.neuro.weekSessions.filter(s => s.done).length;
+  S.neuro.heatmap[key] = Math.min(doneSessions, 4);
+  save(S);
+  renderNeuro();
+}
+
+function buildHeatmap() {
+  const start = new Date(S.startDate);
+  const days = ['M','T','W','T','F'];
+  let html = `<div style="display:grid;grid-template-columns:repeat(13,1fr);gap:6px">`;
+  for (let w = 0; w < 13; w++) {
+    html += '<div>';
+    html += `<div class="hm-week-label">W${w+1}</div>`;
+    for (let d = 0; d < 5; d++) {
+      const cellDate = new Date(start);
+      cellDate.setDate(start.getDate() + w * 7 + d);
+      const key = `${cellDate.getFullYear()}-${String(cellDate.getMonth()+1).padStart(2,'0')}-${String(cellDate.getDate()).padStart(2,'0')}`;
+      const intensity = S.neuro.heatmap[key] || 0;
+      const cls = intensity > 0 ? `i${intensity}` : '';
+      html += `<div class="hm-cell ${cls}" style="margin-bottom:3px" title="W${w+1} ${days[d]} — ${key}" onclick="setHeatmapCell('${key}')"></div>`;
+    }
+    html += '</div>';
+  }
+  html += '</div>';
+  document.getElementById('heatmap').innerHTML = html;
+}
+function setHeatmapCell(key) {
+  const cur = S.neuro.heatmap[key] || 0;
+  S.neuro.heatmap[key] = (cur + 1) % 5;
+  save(S);
+  buildHeatmap();
+}
+
+// ════════════════════════════
+//  OET
+// ════════════════════════════
+function updateOetCountdown() {
+  if (!S.oetExamDate) {
+    // Default: 3 weeks from now if not set
+    const d = new Date();
+    d.setDate(d.getDate() + 21);
+    S.oetExamDate = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    save(S);
+  }
+  const exam = new Date(S.oetExamDate);
+  const now = new Date();
+  const diff = Math.ceil((exam - now) / (24*3600*1000));
+  const label = diff > 0 ? `${diff}` : diff === 0 ? '0' : 'Past';
+  document.getElementById('oet-days-left').textContent = label;
+  const examStr = exam.toLocaleDateString('en-US', {month:'short', day:'numeric'});
+  document.getElementById('oet-exam-date-label').textContent = `Exam ${diff > 0 ? 'in' : 'was'} ${Math.abs(diff)} days · ${examStr}`;
+}
+function renderOet() {
+  updateOetCountdown();
+  const sc = S.oet.scores;
+  const fields = [{id:'r',el:'oet-reading-score',bar:'oet-r-bar',val:'oet-r-val'},
+                  {id:'l',el:'oet-listening-score',bar:'oet-l-bar',val:'oet-l-val'},
+                  {id:'w',el:'oet-writing-score',bar:'oet-w-bar',val:'oet-w-val'},
+                  {id:'s',el:'oet-speaking-score',bar:'oet-s-bar',val:'oet-s-val'}];
+  fields.forEach(f => {
+    const v = sc[f.id];
+    const disp = v ? v : '—';
+    document.getElementById(f.el).textContent = disp;
+    document.getElementById(f.val).textContent = disp;
+    document.getElementById(f.bar).style.width = v ? (v/500*100)+'%' : '0%';
+  });
+  // OET sprint checks
+  ['oet-w1','oet-w2','oet-w3'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.className = 'session-check' + (S.oet.checks[id] ? ' checked' : '');
+  });
+  // OET log
+  renderOetLog();
+}
+function toggleOetCheck(el, id) {
+  S.oet.checks[id] = !S.oet.checks[id];
+  save(S);
+  el.className = 'session-check' + (S.oet.checks[id] ? ' checked' : '');
+}
+function renderOetLog() {
+  const list = document.getElementById('oet-log-list');
+  if (!S.oet.log.length) { list.innerHTML = '<div style="color:var(--slate-light);font-size:12.5px;padding:4px 0">No entries yet.</div>'; return; }
+  list.innerHTML = S.oet.log.slice().reverse().map(e =>
+    `<div class="log-item"><div class="log-date">${e.date}</div><div class="log-text">${e.text}</div></div>`
+  ).join('');
+}
+function addOetLog() {
+  const inp = document.getElementById('oet-log-input');
+  const v = inp.value.trim(); if (!v) return;
+  S.oet.log.push({date: new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}), text: v});
+  addGlobalEntry('oet', v);
+  save(S); inp.value = '';
+  renderOetLog(); renderLog();
+}
+
+// ════════════════════════════
+//  CODING
+// ════════════════════════════
+const DEFAULT_TOPICS = [
+  {name:'Variables, data types & operators', status:'todo', notes:''},
+  {name:'Control flow (if/else, loops)', status:'todo', notes:''},
+  {name:'Functions & scope', status:'todo', notes:''},
+  {name:'Data structures (lists, dicts, sets)', status:'todo', notes:''},
+  {name:'File I/O & error handling', status:'todo', notes:''},
+  {name:'Object-oriented programming basics', status:'todo', notes:''},
+  {name:'Modules, packages & pip', status:'todo', notes:''},
+  {name:'Basic algorithms (sorting, searching)', status:'todo', notes:''},
+  {name:'Command line & scripting', status:'todo', notes:''},
+  {name:'Version control with Git', status:'todo', notes:''},
+];
+function renderCode() {
+  if (S.code.topics.length === 0) S.code.topics = DEFAULT_TOPICS.map(t => ({...t}));
+  const topics = S.code.topics;
+  const done = topics.filter(t => t.status === 'done').length;
+  const active = topics.filter(t => t.status === 'active').length;
+  const todo = topics.filter(t => t.status === 'todo').length;
+  document.getElementById('code-done-count').textContent = done;
+  document.getElementById('code-active-count').textContent = active;
+  document.getElementById('code-todo-count').textContent = todo;
+  document.getElementById('code-sessions-count').textContent = S.code.log.length;
+
+  const list = document.getElementById('code-topics-list');
+  list.innerHTML = topics.map((t, i) => `
+    <div class="code-topic">
+      <div class="code-status-dot cs-${t.status}" style="cursor:pointer" onclick="cycleCodeStatus(${i})" title="Click to change status"></div>
+      <div class="code-topic-name">
+        ${t.name}
+        ${t.notes ? `<div class="code-topic-meta">${t.notes}</div>` : ''}
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <span class="pill" style="background:${t.status==='done'?'rgba(76,175,130,.14)':t.status==='active'?'rgba(91,164,245,.14)':'rgba(74,96,112,.2)'};color:${t.status==='done'?'var(--green)':t.status==='active'?'var(--code)':'var(--slate-light)'}">${t.status}</span>
+      </div>
+    </div>
+  `).join('');
+
+  // Code log
+  const logEl = document.getElementById('code-log-list');
+  if (!S.code.log.length) { logEl.innerHTML = '<div style="color:var(--slate-light);font-size:12.5px;padding:4px 0">No entries yet.</div>'; return; }
+  logEl.innerHTML = S.code.log.slice().reverse().map(e =>
+    `<div class="log-item"><div class="log-date">${e.date}</div><div class="log-text">${e.text}</div></div>`
+  ).join('');
+}
+function cycleCodeStatus(i) {
+  const cycle = {todo:'active', active:'done', done:'todo'};
+  S.code.topics[i].status = cycle[S.code.topics[i].status];
+  save(S); renderCode();
+}
+function addCodeLog() {
+  const inp = document.getElementById('code-log-input');
+  const v = inp.value.trim(); if (!v) return;
+  S.code.log.push({date: new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}), text: v});
+  addGlobalEntry('code', v);
+  save(S); inp.value = '';
+  renderCode(); renderLog();
+}
+
+// ════════════════════════════
+//  RESEARCH
+// ════════════════════════════
+const DEFAULT_PROJECTS = [
+  {title:'Diaphragmatic tardive dystonia/dyskinesia and DBS — scoping review', collab:'Dr. Deik · Penn · Movement Disorders', status:'review', progress:75, milestones:['Protocol done','Data extraction','Analysis','Draft','Submission'], milestoneDone:[true,true,true,true,false], deadline:'', notes:''},
+  {title:'Neuroimmunology case series', collab:'Dr. Pardo · Johns Hopkins · Neuroimmunology', status:'draft', progress:40, milestones:['Case selection','Write-up','Internal review','Submission'], milestoneDone:[true,true,false,false], deadline:'', notes:'Primary author'},
+  {title:'Agentic AI systems red-teaming', collab:'Johns Hopkins MAX lab', status:'active', progress:30, milestones:['Onboarding','Protocol','Data collection','Report'], milestoneDone:[true,true,false,false], deadline:'', notes:''},
+  {title:'Movement disorders syndromatic framework — MDS guideline commentary', collab:'Independent', status:'draft', progress:20, milestones:['Outline','Draft','Revision','Submission'], milestoneDone:[true,false,false,false], deadline:'', notes:''},
+];
+function renderResearch() {
+  if (S.research.projects.length === 0) S.research.projects = DEFAULT_PROJECTS.map(p => ({...p, milestoneDone:[...p.milestoneDone]}));
+  const ps = S.research.projects;
+  const statusMap = {review:0, submit:0, draft:0, active:0, proto:0, deadline:0};
+  ps.forEach(p => {
+    if (p.status === 'review' || p.status === 'submit') statusMap.review++;
+    else if (p.status === 'draft' || p.status === 'active') statusMap.active++;
+    else if (p.status === 'proto') statusMap.proto++;
+    if (p.deadline) {
+      const d = new Date(p.deadline);
+      const now = new Date();
+      const diff = (d - now) / (24*3600*1000);
+      if (diff >= 0 && diff <= 31) statusMap.deadline++;
+    }
+  });
+  document.getElementById('res-review-count').textContent = statusMap.review;
+  document.getElementById('res-active-count').textContent = statusMap.active;
+  document.getElementById('res-proto-count').textContent = statusMap.proto;
+  document.getElementById('res-deadline-count').textContent = statusMap.deadline;
+
+  const list = document.getElementById('research-list');
+  if (!ps.length) { list.innerHTML = '<div style="color:var(--slate-light);font-size:12.5px;padding:4px 0">No projects yet.</div>'; return; }
+  list.innerHTML = ps.map((p, i) => {
+    const sbClass = {review:'sb-review',submit:'sb-submit',draft:'sb-draft',active:'sb-active',proto:'sb-proto',deadline:'sb-deadline'}[p.status] || 'sb-draft';
+    const sbLabel = {review:'In review',submit:'Submitted',draft:'Drafting',active:'Active',proto:'Protocol',deadline:'Deadline soon'}[p.status] || p.status;
+    const milestones = (p.milestones || []).map((m, mi) =>
+      `<span class="milestone-tag ${p.milestoneDone[mi] ? 'done' : ''}" onclick="toggleMilestone(${i},${mi})" style="cursor:pointer">${m}</span>`
+    ).join('');
+    return `
+      <div class="research-item">
+        <div class="research-header">
+          <div class="research-title">${p.title}</div>
+          <span class="status-badge ${sbClass}">${sbLabel}</span>
+        </div>
+        <div class="research-meta">${p.collab}${p.deadline ? ' · Deadline: ' + p.deadline : ''}</div>
+        <div class="research-progress"><div class="research-fill" style="width:${p.progress}%"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div class="research-milestones">${milestones}</div>
+          <button class="paction" onclick="openModal('editProject',${i})">Edit</button>
+        </div>
+        ${p.notes ? `<div style="font-size:11px;color:var(--slate-light)">${p.notes}</div>` : ''}
+      </div>`;
+  }).join('');
+}
+function toggleMilestone(pi, mi) {
+  S.research.projects[pi].milestoneDone[mi] = !S.research.projects[pi].milestoneDone[mi];
+  const p = S.research.projects[pi];
+  p.progress = Math.round(p.milestoneDone.filter(Boolean).length / p.milestones.length * 100);
+  save(S); renderResearch();
+}
+
+// ════════════════════════════
+//  GLOBAL LOG
+// ════════════════════════════
+function addGlobalEntry(cat, text) {
+  S.log.push({cat, date: new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}), text});
+}
+function renderLog() {
+  const list = document.getElementById('global-log-list');
+  if (!S.log.length) { list.innerHTML = '<div style="color:var(--slate-light);font-size:12.5px;padding:4px 0">Nothing logged yet.</div>'; return; }
+  const catColors = {neuro:'lc-neuro',oet:'lc-oet',code:'lc-code',research:'lc-research'};
+  const catLabels = {neuro:'Neurology',oet:'OET',code:'Coding',research:'Research'};
+  list.innerHTML = S.log.slice().reverse().map(e =>
+    `<div class="log-item"><div class="log-date">${e.date}</div><div class="log-text">${e.text}</div><span class="log-cat ${catColors[e.cat]||''}">${catLabels[e.cat]||e.cat}</span></div>`
+  ).join('');
+}
+function addGlobalLog() {
+  const inp = document.getElementById('global-log-input');
+  const cat = document.getElementById('global-log-cat').value;
+  const v = inp.value.trim(); if (!v) return;
+  addGlobalEntry(cat, v);
+  save(S); inp.value = '';
+  renderLog();
+}
+
+// ════════════════════════════
+//  TAB SWITCHING
+// ════════════════════════════
+const TABS = ['neuro','oet','code','research','log'];
+function switchTab(tab) {
+  TABS.forEach(t => {
+    document.getElementById('tab-'+t).style.display = t === tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.nav-item').forEach((el, i) => {
+    el.classList.toggle('active', TABS[i] === tab);
+  });
+  document.getElementById('neuro-timeline').style.display = tab === 'neuro' ? 'block' : 'none';
+}
+
+// ════════════════════════════
+//  MODALS
+// ════════════════════════════
+let modalContext = {};
+function openModal(type, arg) {
+  modalContext = {type, arg};
+  const body = document.getElementById('modal-body');
+  const overlay = document.getElementById('modal-overlay');
+
+  if (type === 'updatePages') {
+    body.innerHTML = `
+      <div class="modal-title">Update reading progress</div>
+      <div class="mf"><div class="ml">Brazil — current page</div><input class="mi" id="m-brazil" type="number" min="0" max="720" value="${S.neuro.brazilPages}" placeholder="0–720"></div>
+      <div class="mf"><div class="ml">DeJong — current page</div><input class="mi" id="m-dejong" type="number" min="0" max="800" value="${S.neuro.dejongPages}" placeholder="0–800"></div>
+      <div class="mf"><div class="ml">Merritt — pages consulted</div><input class="mi" id="m-merritt" type="number" min="0" value="${S.neuro.merrittPages}" placeholder="0+"></div>
+      <div class="mf"><div class="ml">Anki cards total</div><input class="mi" id="m-anki" type="number" min="0" value="${S.neuro.ankiCards}" placeholder="0"></div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-save" onclick="savePages()">Save</button>
+      </div>`;
+  } else if (type === 'logSession') {
+    const today = new Date().toLocaleDateString('en-US',{weekday:'long'});
+    body.innerHTML = `
+      <div class="modal-title">Log a study session</div>
+      <div class="mf"><div class="ml">Topic covered</div><input class="mi" id="m-topic" placeholder="e.g. Pontine anatomy, CN V nuclei"></div>
+      <div class="mf"><div class="ml">Book</div>
+      <select class="ms" id="m-book"><option>Brazil</option><option>DeJong</option><option>Synthesis / notes</option><option>Guidelines</option><option>Merritt</option></select></div>
+      <div class="mf"><div class="ml">Pages read</div><input class="mi" id="m-pages" type="number" min="0" placeholder="e.g. 12"></div>
+      <div class="mf"><div class="ml">Anki cards added</div><input class="mi" id="m-anki-new" type="number" min="0" placeholder="e.g. 5"></div>
+      <div class="mf"><div class="ml">Notes (optional)</div><textarea class="mt" id="m-notes" placeholder="Anything notable about this session…"></textarea></div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-save" onclick="saveSession()">Log session</button>
+      </div>`;
+  } else if (type === 'editWeek') {
+    const ws = S.neuro.weekSessions;
+    const cw = currentWeek();
+    const phase = PHASES[cw-1];
+    body.innerHTML = `
+      <div class="modal-title">Edit week ${cw} sessions</div>
+      <div style="font-size:12px;color:var(--slate-light);margin-bottom:14px">Week ${cw} · ${phase ? phase.date + ' · ' + phase.label : ''}</div>
+      <div id="week-sessions-edit">
+        ${ws.map((s,i) => `
+          <div class="mf" style="display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center">
+            <input class="mi" value="${s.topic}" onchange="S.neuro.weekSessions[${i}].topic=this.value">
+            <select class="ms" style="width:100px" onchange="S.neuro.weekSessions[${i}].book=this.value">
+              ${['Brazil','DeJong','Synthesis','Guidelines','Merritt'].map(b => `<option ${s.book===b?'selected':''}>${b}</option>`).join('')}
+            </select>
+            <button onclick="removeWeekSession(${i})" style="background:rgba(224,90,90,.15);border:none;color:var(--red);padding:4px 8px;border-radius:4px;cursor:pointer">✕</button>
+          </div>`).join('')}
+      </div>
+      <button onclick="addWeekSessionField()" style="width:100%;background:var(--navy-light);border:1px dashed var(--navy-border);color:var(--slate-light);padding:8px;border-radius:6px;cursor:pointer;margin-top:4px;font-family:Inter,sans-serif;font-size:12px">+ Add session</button>
+      <div class="modal-actions" style="margin-top:14px">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-save" onclick="saveWeekSessions()">Save week</button>
+      </div>`;
+  } else if (type === 'oetUpdate') {
+    body.innerHTML = `
+      <div class="modal-title">Update OET scores</div>
+      <div class="mf"><div class="ml">Exam date</div><input class="mi" id="m-oet-date" type="date" value="${S.oetExamDate}"></div>
+      <div class="mf"><div class="ml">Reading practice score (0–500)</div><input class="mi" id="m-oet-r" type="number" min="0" max="500" value="${S.oet.scores.r||''}"></div>
+      <div class="mf"><div class="ml">Listening practice score (0–500)</div><input class="mi" id="m-oet-l" type="number" min="0" max="500" value="${S.oet.scores.l||''}"></div>
+      <div class="mf"><div class="ml">Writing practice score (0–500)</div><input class="mi" id="m-oet-w" type="number" min="0" max="500" value="${S.oet.scores.w||''}"></div>
+      <div class="mf"><div class="ml">Speaking practice score (0–500)</div><input class="mi" id="m-oet-s" type="number" min="0" max="500" value="${S.oet.scores.s||''}"></div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-save" onclick="saveOetScores()">Save</button>
+      </div>`;
+  } else if (type === 'addCodeTopic') {
+    body.innerHTML = `
+      <div class="modal-title">Add coding topic</div>
+      <div class="mf"><div class="ml">Topic name</div><input class="mi" id="m-ctopic" placeholder="e.g. Recursion and stack frames"></div>
+      <div class="mf"><div class="ml">Status</div>
+      <select class="ms" id="m-cstatus"><option value="todo">To do</option><option value="active">In progress</option><option value="done">Done</option></select></div>
+      <div class="mf"><div class="ml">Notes (optional)</div><input class="mi" id="m-cnotes" placeholder="e.g. Focus on Python examples"></div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-save" onclick="saveCodeTopic()">Add topic</button>
+      </div>`;
+  } else if (type === 'addProject') {
+    body.innerHTML = `
+      <div class="modal-title">Add research project</div>
+      <div class="mf"><div class="ml">Title</div><input class="mi" id="m-ptitle" placeholder="Paper or project title"></div>
+      <div class="mf"><div class="ml">Collaborators / journal</div><input class="mi" id="m-pcollab" placeholder="e.g. Dr. Pardo · Neurology"></div>
+      <div class="mf"><div class="ml">Status</div>
+      <select class="ms" id="m-pstatus">
+        <option value="draft">Drafting</option><option value="active">Active / writing</option>
+        <option value="review">In review</option><option value="submit">Submitted</option>
+        <option value="proto">Protocol</option>
+      </select></div>
+      <div class="mf"><div class="ml">Milestones (comma-separated)</div><input class="mi" id="m-pmilestones" placeholder="e.g. Protocol,Data,Draft,Submission"></div>
+      <div class="mf"><div class="ml">Deadline (optional)</div><input class="mi" id="m-pdeadline" type="date"></div>
+      <div class="mf"><div class="ml">Notes</div><textarea class="mt" id="m-pnotes" placeholder="Any extra context…"></textarea></div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-save" onclick="saveProject()">Add project</button>
+      </div>`;
+  } else if (type === 'editProject') {
+    const p = S.research.projects[arg];
+    body.innerHTML = `
+      <div class="modal-title">Edit project</div>
+      <div class="mf"><div class="ml">Title</div><input class="mi" id="m-ptitle" value="${p.title}"></div>
+      <div class="mf"><div class="ml">Collaborators / journal</div><input class="mi" id="m-pcollab" value="${p.collab}"></div>
+      <div class="mf"><div class="ml">Status</div>
+      <select class="ms" id="m-pstatus">
+        ${['draft','active','review','submit','proto'].map(s => `<option value="${s}" ${p.status===s?'selected':''}>${{draft:'Drafting',active:'Active',review:'In review',submit:'Submitted',proto:'Protocol'}[s]}</option>`).join('')}
+      </select></div>
+      <div class="mf"><div class="ml">Progress % (0–100)</div><input class="mi" id="m-pprogress" type="number" min="0" max="100" value="${p.progress}"></div>
+      <div class="mf"><div class="ml">Deadline</div><input class="mi" id="m-pdeadline" type="date" value="${p.deadline||''}"></div>
+      <div class="mf"><div class="ml">Notes</div><textarea class="mt" id="m-pnotes">${p.notes||''}</textarea></div>
+      <div class="modal-actions">
+        <button class="btn-danger" onclick="deleteProject(${arg})">Delete</button>
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-save" onclick="updateProject(${arg})">Save</button>
+      </div>`;
+  }
+
+  overlay.classList.add('open');
+}
+function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+function handleOverlayClick(e) { if (e.target === document.getElementById('modal-overlay')) closeModal(); }
+
+// Modal save handlers
+function savePages() {
+  S.neuro.brazilPages = Math.min(parseInt(document.getElementById('m-brazil').value)||0, 720);
+  S.neuro.dejongPages = Math.min(parseInt(document.getElementById('m-dejong').value)||0, 800);
+  S.neuro.merrittPages = parseInt(document.getElementById('m-merritt').value)||0;
+  S.neuro.ankiCards = parseInt(document.getElementById('m-anki').value)||0;
+  save(S); closeModal(); renderNeuro();
+}
+function saveSession() {
+  const topic = document.getElementById('m-topic').value.trim(); if (!topic) return;
+  const book = document.getElementById('m-book').value;
+  const pages = parseInt(document.getElementById('m-pages').value)||0;
+  const newCards = parseInt(document.getElementById('m-anki-new').value)||0;
+  const notes = document.getElementById('m-notes').value.trim();
+  // update pages
+  if (book === 'Brazil') S.neuro.brazilPages = Math.min(S.neuro.brazilPages + pages, 720);
+  else if (book === 'DeJong') S.neuro.dejongPages = Math.min(S.neuro.dejongPages + pages, 800);
+  S.neuro.ankiCards += newCards;
+  S.neuro.sessions.push({date: new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}), topic, book, pages, notes});
+  S.neuro.heatmap[todayKey()] = Math.min((S.neuro.heatmap[todayKey()]||0)+1, 4);
+  const logText = `${book}: ${topic}${pages?' · '+pages+' pp':''}${newCards?' · '+newCards+' cards':''}${notes?' · '+notes:''}`;
+  addGlobalEntry('neuro', logText);
+  save(S); closeModal(); renderNeuro(); renderLog();
+}
+function addWeekSessionField() {
+  S.neuro.weekSessions.push({day:'', topic:'', book:'Brazil', done:false});
+  const cont = document.getElementById('week-sessions-edit');
+  const i = S.neuro.weekSessions.length - 1;
+  const div = document.createElement('div');
+  div.className = 'mf';
+  div.style.cssText = 'display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center';
+  div.innerHTML = `
+    <input class="mi" placeholder="e.g. Monday — CN V anatomy" onchange="S.neuro.weekSessions[${i}].topic=this.value">
+    <select class="ms" style="width:100px" onchange="S.neuro.weekSessions[${i}].book=this.value">
+      ${['Brazil','DeJong','Synthesis','Guidelines','Merritt'].map(b => `<option>${b}</option>`).join('')}
+    </select>
+    <button onclick="removeWeekSession(${i})" style="background:rgba(224,90,90,.15);border:none;color:var(--red);padding:4px 8px;border-radius:4px;cursor:pointer">✕</button>`;
+  cont.appendChild(div);
+}
+function removeWeekSession(i) { S.neuro.weekSessions.splice(i,1); openModal('editWeek'); }
+function saveWeekSessions() { save(S); closeModal(); renderNeuro(); }
+function saveOetScores() {
+  const d = document.getElementById('m-oet-date').value;
+  if (d) S.oetExamDate = d;
+  S.oet.scores.r = parseInt(document.getElementById('m-oet-r').value)||0;
+  S.oet.scores.l = parseInt(document.getElementById('m-oet-l').value)||0;
+  S.oet.scores.w = parseInt(document.getElementById('m-oet-w').value)||0;
+  S.oet.scores.s = parseInt(document.getElementById('m-oet-s').value)||0;
+  save(S); closeModal(); renderOet();
+}
+function saveCodeTopic() {
+  const name = document.getElementById('m-ctopic').value.trim(); if (!name) return;
+  S.code.topics.push({name, status: document.getElementById('m-cstatus').value, notes: document.getElementById('m-cnotes').value.trim()});
+  save(S); closeModal(); renderCode();
+}
+function saveProject() {
+  const title = document.getElementById('m-ptitle').value.trim(); if (!title) return;
+  const mStr = document.getElementById('m-pmilestones').value.trim();
+  const milestones = mStr ? mStr.split(',').map(s=>s.trim()).filter(Boolean) : [];
+  S.research.projects.push({
+    title, collab: document.getElementById('m-pcollab').value.trim(),
+    status: document.getElementById('m-pstatus').value,
+    progress: 0, milestones, milestoneDone: milestones.map(()=>false),
+    deadline: document.getElementById('m-pdeadline').value,
+    notes: document.getElementById('m-pnotes').value.trim()
+  });
+  save(S); closeModal(); renderResearch();
+}
+function updateProject(i) {
+  const p = S.research.projects[i];
+  p.title = document.getElementById('m-ptitle').value.trim();
+  p.collab = document.getElementById('m-pcollab').value.trim();
+  p.status = document.getElementById('m-pstatus').value;
+  p.progress = Math.min(parseInt(document.getElementById('m-pprogress').value)||0, 100);
+  p.deadline = document.getElementById('m-pdeadline').value;
+  p.notes = document.getElementById('m-pnotes').value.trim();
+  save(S); closeModal(); renderResearch();
+}
+function deleteProject(i) {
+  if (confirm('Delete this project?')) { S.research.projects.splice(i,1); save(S); closeModal(); renderResearch(); }
+}
+</script>
+</body>
+</html>
