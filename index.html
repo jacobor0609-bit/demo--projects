@@ -15,7 +15,7 @@
   --teal:#2ABFA3;--teal-dim:rgba(42,191,163,0.13);--teal-dim2:rgba(42,191,163,0.07);
   --slate:#4A6070;--slate-light:#6A8090;
   --off-white:#F0EDE6;--off-white-dim:rgba(240,237,230,0.65);--off-white-faint:rgba(240,237,230,0.18);
-  --brazil:#2ABFA3;--dejong:#8B7FE8;--oet:#E8A93A;--code:#5BA4F5;--research:#E07D6A;
+  --brazis:#2ABFA3;--dejong:#8B7FE8;--oet:#E8A93A;--code:#5BA4F5;--research:#E07D6A;
   --green:#4CAF82;--red:#E05A5A;--amber:#E8A93A;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -91,7 +91,7 @@ body{background:var(--navy);color:var(--off-white);font-family:'Inter',sans-seri
 .session-topic{font-size:12.5px;color:var(--off-white);margin-top:1px;line-height:1.4}
 .session-pills{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
 .pill{font-size:10px;padding:2px 7px;border-radius:99px;font-weight:500}
-.pill-brazil{background:rgba(42,191,163,.14);color:var(--brazil)}
+.pill-brazis{background:rgba(42,191,163,.14);color:var(--brazis)}
 .pill-dejong{background:rgba(139,127,232,.14);color:var(--dejong)}
 .pill-synth{background:rgba(74,96,112,.2);color:var(--slate-light)}
 .pill-guide{background:rgba(232,169,58,.12);color:var(--amber)}
@@ -148,7 +148,7 @@ body{background:var(--navy);color:var(--off-white);font-family:'Inter',sans-seri
 .log-date{font-size:11px;color:var(--slate);white-space:nowrap;min-width:50px;margin-top:1px}
 .log-text{font-size:12.5px;color:var(--off-white-dim);line-height:1.5;flex:1}
 .log-cat{font-size:10px;padding:1px 7px;border-radius:99px;flex-shrink:0;align-self:flex-start;margin-top:2px}
-.lc-neuro{background:rgba(42,191,163,.14);color:var(--brazil)}
+.lc-neuro{background:rgba(42,191,163,.14);color:var(--brazis)}
 .lc-oet{background:rgba(232,169,58,.14);color:var(--oet)}
 .lc-code{background:rgba(91,164,245,.14);color:var(--code)}
 .lc-research{background:rgba(224,125,106,.14);color:var(--research)}
@@ -210,7 +210,7 @@ body{background:var(--navy);color:var(--off-white);font-family:'Inter',sans-seri
 <aside class="sidebar">
   <div class="sidebar-brand">
     <div class="serif">Jacobo R.T.</div>
-    <div class="sub">ERAS 2027 · Neurology</div>
+    <div class="sub">ERAS 2028 - 2029 · Neurology · Research</div>
   </div>
   <div class="nav-section">
     <div class="nav-label">Trackers</div>
@@ -252,7 +252,7 @@ body{background:var(--navy);color:var(--off-white);font-family:'Inter',sans-seri
   <div class="page-header">
     <div class="page-title">
       <div class="serif">Neurology</div>
-      <div class="sub" id="neuro-phase-sub">Brazil + DeJong · Week 1 of 13</div>
+      <div class="sub" id="neuro-phase-sub">Brazis + DeJong · Week 1 of 13</div>
     </div>
     <div class="header-actions">
       <div class="today-badge" id="today-badge"></div>
@@ -260,7 +260,7 @@ body{background:var(--navy);color:var(--off-white);font-family:'Inter',sans-seri
     </div>
   </div>
   <div class="stats-row">
-    <div class="stat-card"><div class="val" id="brazil-pct" style="color:var(--brazil)">0%</div><div class="lbl">Brazil complete</div><div class="delta delta-zero" id="brazil-delta">— Starting fresh</div></div>
+    <div class="stat-card"><div class="val" id="brazis-pct" style="color:var(--brazis)">0%</div><div class="lbl">Brazis complete</div><div class="delta delta-zero" id="brazis-delta">— Starting fresh</div></div>
     <div class="stat-card"><div class="val" id="dejong-pct" style="color:var(--dejong)">0%</div><div class="lbl">DeJong complete</div><div class="delta delta-zero" id="dejong-delta">— Starting fresh</div></div>
     <div class="stat-card"><div class="val" id="sessions-count">0</div><div class="lbl">Sessions logged</div><div class="delta delta-zero" id="sessions-delta">— Let's go</div></div>
     <div class="stat-card"><div class="val" id="anki-count">0</div><div class="lbl">Anki cards</div><div class="delta delta-zero">— Build the deck</div></div>
@@ -269,7 +269,7 @@ body{background:var(--navy);color:var(--off-white);font-family:'Inter',sans-seri
     <div class="panel">
       <div class="panel-header"><div class="panel-title">Book progress</div><button class="paction" onclick="openModal('updatePages')">Update pages</button></div>
       <div class="panel-body">
-        <div class="book-row"><div class="book-meta"><div class="book-name" style="color:var(--brazil)">Brazil — Neuroanatomy</div><div class="book-pages" id="brazil-pages-label">0 / 720 pp</div></div><div class="progress-track"><div class="progress-fill" id="brazil-bar" style="width:0%;background:var(--brazil)"></div></div></div>
+        <div class="book-row"><div class="book-meta"><div class="book-name" style="color:var(--brazis)">Brazis — Neuroanatomy</div><div class="book-pages" id="brazis-pages-label">0 / 720 pp</div></div><div class="progress-track"><div class="progress-fill" id="brazis-bar" style="width:0%;background:var(--brazis)"></div></div></div>
         <div class="book-row"><div class="book-meta"><div class="book-name" style="color:var(--dejong)">DeJong — Semiology</div><div class="book-pages" id="dejong-pages-label">0 / 800 pp</div></div><div class="progress-track"><div class="progress-fill" id="dejong-bar" style="width:0%;background:var(--dejong)"></div></div></div>
         <div class="book-row"><div class="book-meta"><div class="book-name" style="color:var(--slate-light)">Merritt — Reference</div><div class="book-pages">Pulled as needed</div></div><div class="progress-track"><div class="progress-fill" id="merritt-bar" style="width:0%;background:var(--slate-light)"></div></div></div>
         <div style="margin-top:13px;padding-top:11px;border-top:1px solid var(--navy-border)">
@@ -477,7 +477,7 @@ function buildTimeline() {
 const STORE_KEY = 'jrt-v4';
 function defaultState() {
   return {
-    neuro:{brazilPages:0,dejongPages:0,merrittPages:0,ankiCards:0,sessions:[],weekSessions:[],heatmap:{}},
+    neuro:{brazisPages:0,dejongPages:0,merrittPages:0,ankiCards:0,sessions:[],weekSessions:[],heatmap:{}},
     oet:{scores:{r:0,l:0,w:0,s:0},checks:{},log:[],examDate:''},
     code:{topics:[],log:[]},
     research:{projects:[]},
@@ -702,15 +702,15 @@ function renderAll() { renderNeuro(); renderOet(); renderCode(); renderResearch(
 // ═══════════════════════════════════════════
 function renderNeuro() {
   const n = S.neuro;
-  const bp = Math.round(n.brazilPages/720*100);
+  const bp = Math.round(n.brazisPages/720*100);
   const dp = Math.round(n.dejongPages/800*100);
-  document.getElementById('brazil-pct').textContent = bp+'%';
+  document.getElementById('brazis-pct').textContent = bp+'%';
   document.getElementById('dejong-pct').textContent = dp+'%';
   document.getElementById('sessions-count').textContent = n.sessions.length;
   document.getElementById('anki-count').textContent = n.ankiCards;
-  document.getElementById('brazil-pages-label').textContent = `${n.brazilPages} / 720 pp`;
+  document.getElementById('brazis-pages-label').textContent = `${n.brazisPages} / 720 pp`;
   document.getElementById('dejong-pages-label').textContent = `${n.dejongPages} / 800 pp`;
-  document.getElementById('brazil-bar').style.width = bp+'%';
+  document.getElementById('brazis-bar').style.width = bp+'%';
   document.getElementById('dejong-bar').style.width = dp+'%';
   document.getElementById('merritt-bar').style.width = Math.round(n.merrittPages/700*100)+'%';
   document.getElementById('anki-bar').style.width = Math.min(Math.round(n.ankiCards/500*100),100)+'%';
@@ -718,9 +718,9 @@ function renderNeuro() {
   // pace
   const cw = currentWeek();
   const expB = Math.round(cw/13*720), expD = Math.round(cw/13*800);
-  const bD = n.brazilPages-expB, dD = n.dejongPages-expD;
-  document.getElementById('brazil-delta').textContent = bD===0?'— On pace':bD>0?`▲ ${bD}pp ahead`:`▼ ${Math.abs(bD)}pp behind`;
-  document.getElementById('brazil-delta').className = 'delta '+(bD>=0?'delta-up':'delta-warn');
+  const bD = n.brazisPages-expB, dD = n.dejongPages-expD;
+  document.getElementById('brazis-delta').textContent = bD===0?'— On pace':bD>0?`▲ ${bD}pp ahead`:`▼ ${Math.abs(bD)}pp behind`;
+  document.getElementById('brazis-delta').className = 'delta '+(bD>=0?'delta-up':'delta-warn');
   document.getElementById('dejong-delta').textContent = dD===0?'— On pace':dD>0?`▲ ${dD}pp ahead`:`▼ ${Math.abs(dD)}pp behind`;
   document.getElementById('dejong-delta').className = 'delta '+(dD>=0?'delta-up':'delta-warn');
   document.getElementById('sessions-delta').textContent = n.sessions.length>0?`${n.sessions.length} total`:'— Let\'s go';
@@ -732,7 +732,7 @@ function renderWeekSessions() {
   const ws = S.neuro.weekSessions;
   const c = document.getElementById('this-week-sessions');
   if (!ws||!ws.length) { c.innerHTML='<div style="color:var(--slate-light);font-size:12.5px;padding:6px 0">No sessions yet. Click "Edit week" to set up this week\'s plan.</div>'; return; }
-  c.innerHTML = ws.map((s,i)=>`<div class="session-item"><div class="chk ${s.done?'on':''}" onclick="toggleWeekSess(${i})"></div><div class="session-info"><div class="session-day">${s.day||''}</div><div class="session-topic">${s.topic}</div><div class="session-pills"><span class="pill pill-${(s.book||'brazil').toLowerCase().replace('/','').replace(' ','')}">${s.book||'Brazil'}</span></div></div></div>`).join('');
+  c.innerHTML = ws.map((s,i)=>`<div class="session-item"><div class="chk ${s.done?'on':''}" onclick="toggleWeekSess(${i})"></div><div class="session-info"><div class="session-day">${s.day||''}</div><div class="session-topic">${s.topic}</div><div class="session-pills"><span class="pill pill-${(s.book||'brazis').toLowerCase().replace('/','').replace(' ','')}">${s.book||'Brazis'}</span></div></div></div>`).join('');
 }
 function toggleWeekSess(i) {
   S.neuro.weekSessions[i].done=!S.neuro.weekSessions[i].done;
@@ -906,7 +906,7 @@ function openModal(type,arg){
   const ov=document.getElementById('modal-overlay');
   if(type==='updatePages'){
     body.innerHTML=`<div class="modal-title">Update reading progress</div>
-      <div class="mf"><div class="ml">Brazil — current page</div><input class="mi" id="m-b" type="number" min="0" max="720" value="${S.neuro.brazilPages}"></div>
+      <div class="mf"><div class="ml">Brazis — current page</div><input class="mi" id="m-b" type="number" min="0" max="720" value="${S.neuro.brazisPages}"></div>
       <div class="mf"><div class="ml">DeJong — current page</div><input class="mi" id="m-d" type="number" min="0" max="800" value="${S.neuro.dejongPages}"></div>
       <div class="mf"><div class="ml">Merritt — pages consulted</div><input class="mi" id="m-m" type="number" min="0" value="${S.neuro.merrittPages}"></div>
       <div class="mf"><div class="ml">Anki cards total</div><input class="mi" id="m-a" type="number" min="0" value="${S.neuro.ankiCards}"></div>
@@ -914,7 +914,7 @@ function openModal(type,arg){
   } else if(type==='logSession'){
     body.innerHTML=`<div class="modal-title">Log a study session</div>
       <div class="mf"><div class="ml">Topic</div><input class="mi" id="m-topic" placeholder="e.g. Pontine anatomy, CN V nuclei" autofocus></div>
-      <div class="mf"><div class="ml">Book</div><select class="ms" id="m-book"><option>Brazil</option><option>DeJong</option><option>Synthesis / notes</option><option>Guidelines</option><option>Merritt</option></select></div>
+      <div class="mf"><div class="ml">Book</div><select class="ms" id="m-book"><option>Brazis</option><option>DeJong</option><option>Synthesis / notes</option><option>Guidelines</option><option>Merritt</option></select></div>
       <div class="mf"><div class="ml">Pages read</div><input class="mi" id="m-pages" type="number" min="0" placeholder="0"></div>
       <div class="mf"><div class="ml">Anki cards added</div><input class="mi" id="m-anki" type="number" min="0" placeholder="0"></div>
       <div class="mf"><div class="ml">Notes (optional)</div><textarea class="mt" id="m-notes" placeholder="Anything notable…"></textarea></div>
@@ -925,7 +925,7 @@ function openModal(type,arg){
       <div style="font-size:12px;color:var(--slate-light);margin-bottom:13px">Week ${cw} · ${ph?ph.date+' · '+ph.label:''}</div>
       <div id="wse">${S.neuro.weekSessions.map((s,i)=>`<div class="mf" style="display:grid;grid-template-columns:1fr 100px 30px;gap:6px;align-items:center">
         <input class="mi" value="${s.topic}" oninput="S.neuro.weekSessions[${i}].topic=this.value">
-        <select class="ms" onchange="S.neuro.weekSessions[${i}].book=this.value">${['Brazil','DeJong','Synthesis','Guidelines','Merritt'].map(b=>`<option ${s.book===b?'selected':''}>${b}</option>`).join('')}</select>
+        <select class="ms" onchange="S.neuro.weekSessions[${i}].book=this.value">${['Brazis','DeJong','Synthesis','Guidelines','Merritt'].map(b=>`<option ${s.book===b?'selected':''}>${b}</option>`).join('')}</select>
         <button onclick="removeWS(${i})" style="background:rgba(224,90,90,.13);border:none;color:var(--red);padding:4px 6px;border-radius:4px;cursor:pointer;font-size:12px">✕</button>
       </div>`).join('')}</div>
       <button onclick="addWSField()" style="width:100%;background:var(--navy-light);border:1px dashed var(--navy-border);color:var(--slate-light);padding:8px;border-radius:6px;cursor:pointer;margin-top:4px;font-family:Inter,sans-serif;font-size:12px">+ Add session</button>
@@ -970,11 +970,11 @@ function closeModal(){document.getElementById('modal-overlay').classList.remove(
 function handleOverlayClick(e){if(e.target===document.getElementById('modal-overlay'))closeModal();}
 
 // Modal saves
-function savePages(){S.neuro.brazilPages=Math.min(parseInt(document.getElementById('m-b').value)||0,720);S.neuro.dejongPages=Math.min(parseInt(document.getElementById('m-d').value)||0,800);S.neuro.merrittPages=parseInt(document.getElementById('m-m').value)||0;S.neuro.ankiCards=parseInt(document.getElementById('m-a').value)||0;saveLocal();closeModal();renderNeuro();}
+function savePages(){S.neuro.brazisPages=Math.min(parseInt(document.getElementById('m-b').value)||0,720);S.neuro.dejongPages=Math.min(parseInt(document.getElementById('m-d').value)||0,800);S.neuro.merrittPages=parseInt(document.getElementById('m-m').value)||0;S.neuro.ankiCards=parseInt(document.getElementById('m-a').value)||0;saveLocal();closeModal();renderNeuro();}
 function saveSession(){
   const topic=document.getElementById('m-topic').value.trim();if(!topic)return;
   const book=document.getElementById('m-book').value,pages=parseInt(document.getElementById('m-pages').value)||0,cards=parseInt(document.getElementById('m-anki').value)||0,notes=document.getElementById('m-notes').value.trim();
-  if(book==='Brazil')S.neuro.brazilPages=Math.min(S.neuro.brazilPages+pages,720);
+  if(book==='Brazis')S.neuro.brazisPages=Math.min(S.neuro.brazisPages+pages,720);
   else if(book==='DeJong')S.neuro.dejongPages=Math.min(S.neuro.dejongPages+pages,800);
   S.neuro.ankiCards+=cards;
   S.neuro.sessions.push({date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}),topic,book,pages,notes});
@@ -982,7 +982,7 @@ function saveSession(){
   addGlobalEntry('neuro',`${book}: ${topic}${pages?' · '+pages+'pp':''}${cards?' · '+cards+' cards':''}${notes?' · '+notes:''}`);
   saveLocal();closeModal();renderNeuro();renderLog();
 }
-function addWSField(){S.neuro.weekSessions.push({day:'',topic:'',book:'Brazil',done:false});openModal('editWeek');}
+function addWSField(){S.neuro.weekSessions.push({day:'',topic:'',book:'Brazis',done:false});openModal('editWeek');}
 function removeWS(i){S.neuro.weekSessions.splice(i,1);openModal('editWeek');}
 function saveWS(){saveLocal();closeModal();renderNeuro();}
 function saveOet(){const d=document.getElementById('m-oet-date').value;if(d)S.oet.examDate=d;S.oet.scores.r=parseInt(document.getElementById('m-oet-r').value)||0;S.oet.scores.l=parseInt(document.getElementById('m-oet-l').value)||0;S.oet.scores.w=parseInt(document.getElementById('m-oet-w').value)||0;S.oet.scores.s=parseInt(document.getElementById('m-oet-s').value)||0;saveLocal();closeModal();renderOet();}
